@@ -74,7 +74,7 @@ export const SERVICES = [
     title: 'Food Court Management',
     slug: 'foodcourt-management',
     shortDesc: 'Curated multi-brand culinary ecosystems within centralized corporate and campus complexes.',
-    fullDesc: 'Master-tenant and facility governance for multi-vendor food courts, ensuring seamless tenant synergy, synchronized billing, centralized waste clearing, and balanced culinary variety.',
+    fullDesc: 'Master-tenant and facility governance for multi-vendor food courts, ensuring smooth tenant coordination, synchronized billing, centralized waste clearing, and balanced culinary variety.',
     icon: Store,
     image: IMAGES.heroBg,
     badge: 'Commercial Hubs',

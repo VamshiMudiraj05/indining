@@ -71,3 +71,4 @@ transition: background-color 1000ms cubic-bezier(0.16, 1, 0.3, 1),
   *Style:* Uppercase, `letter-spacing: 0.1em - 0.16em`.
 - **Body & Interface (`Plus Jakarta Sans`):**  
   *Application:* Body paragraphs, form fields, footer links. Line-height: `1.6 - 1.7`.
+
