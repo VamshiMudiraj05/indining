@@ -58,16 +58,6 @@ export default function Home() {
         <div className="absolute top-1/3 right-1/4 w-[450px] h-[450px] bg-[#cd3905]/10 rounded-full blur-[150px] pointer-events-none delta-ambient-glow" />
 
         <div className="relative z-10 max-w-6xl mx-auto text-center px-4">
-          {/* Editorial Tagline Pill */}
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.1 }}
-            className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-[#181818]/90 border border-[#ffd300]/40 text-[#ffd300] text-xs font-feature mb-8 shadow-[0_0_25px_rgba(255,211,0,0.18)]"
-          >
-            <Sparkles className="w-3.5 h-3.5 text-[#ffd300]" />
-            <span>Where Memories Begin &bull; Hospitality & Cafeteria Management</span>
-          </motion.div>
 
           {/* Monumental Headline mixing Serif and Italic */}
           <motion.h1
