@@ -1,0 +1,121 @@
+{
+  "brand": {
+    "name": "InDining & Co.",
+    "tagline": "Where Memories Begin.",
+    "industry": "Food Services, Hospitality and Cafeteria Management",
+    "inspiration": "Delta Cafés (deltacafes.com/en)"
+  },
+  "colorPalette": {
+    "canvas": {
+      "agedOakEspresso": "#2B1B14",
+      "agedOakDeep": "#231B16",
+      "agedRoastedBean": "#221611",
+      "agedObsidian": "#181818",
+      "agedObsidianCard": "#141414",
+      "deepRoastedBottom": "#120A06",
+      "organicForestGreen": "#142115"
+    },
+    "accents": {
+      "deltaYellow": "#FFD300",
+      "honeyAmber": "#F5A800",
+      "deltaBrightRed": "#E70025",
+      "deltaDarkRed": "#9E0212",
+      "terracotta": "#CD3905"
+    },
+    "text": {
+      "strongIvory": "#FCF3ED",
+      "primaryWarmCream": "#F8EAE0",
+      "secondarySoftTan": "#EDD1BD",
+      "mutedSand": "#E3C1AD"
+    },
+    "borders": {
+      "chocolateHairline": "#35221A",
+      "oliveRaised": "#3B463C",
+      "amberActive": "rgba(255, 211, 0, 0.6)"
+    }
+  },
+  "typography": {
+    "displayHeadline": {
+      "fontFamily": "delta-season, 'Cormorant Garamond', Georgia, serif",
+      "weights": [300, 400, 580],
+      "letterSpacing": "-0.015em",
+      "lineHeight": "1.0em - 1.1em",
+      "scale": {
+        "heroDisplay": "clamp(56px, 8vw, 120px)",
+        "sectionTitle": "clamp(36px, 5vw, 64px)",
+        "cardTitle": "clamp(20px, 2.5vw, 32px)"
+      }
+    },
+    "featureHeadings": {
+      "fontFamily": "trade-gothic, 'Oswald', sans-serif",
+      "weights": [500, 700],
+      "textTransform": "uppercase",
+      "letterSpacing": "0.1em - 0.16em"
+    },
+    "body": {
+      "fontFamily": "'Plus Jakarta Sans', -apple-system, sans-serif",
+      "weights": [300, 400, 500, 600],
+      "lineHeight": "1.65"
+    }
+  },
+  "animations": {
+    "luxuryDecelerationEase": [0.16, 1, 0.3, 1],
+    "marqueeSpeed": "30s linear infinite",
+    "ambientBreathingPulse": "7s ease-in-out infinite",
+    "viewportGradientTransition": "1000ms cubic-bezier(0.16, 1, 0.3, 1)",
+    "cardElevationHover": "transform -5px, border-color 0.4s, box-shadow 0.4s"
+  },
+  "componentsMap": [
+    {
+      "id": "header",
+      "deltaComponent": "header",
+      "role": "Cinematic hero with video/photography backdrop, monumental mixed typography, and CTA triggers"
+    },
+    {
+      "id": "marquee-ticker",
+      "deltaComponent": "marquee",
+      "role": "Infinite running uppercase editorial ticker ribbon with glowing yellow separator dots"
+    },
+    {
+      "id": "products-carousel",
+      "deltaComponent": "products-carousel-infinite",
+      "role": "Horizontal sliding product and culinary line carousel with drag indicators and tag pills"
+    },
+    {
+      "id": "history-grid",
+      "deltaComponent": "photos-grid",
+      "role": "Asymmetrical 3-photo editorial layout with floating quote card and red tag flags"
+    },
+    {
+      "id": "dining-cycle",
+      "deltaComponent": "coffee-cycle",
+      "role": "5-phase interactive lifecycle scroller (Curation, Sourcing, Hygiene, Hospitality, Digital Tech) with progress lines"
+    },
+    {
+      "id": "dining-matcher",
+      "deltaComponent": "quiz-wrapper",
+      "role": "Interactive facility dining solution assessment tool (IT Park, University, Corporate HQ)"
+    },
+    {
+      "id": "services-matrix",
+      "deltaComponent": "coffee-journal",
+      "role": "Editorial capability cards with hover zoom and Trade Gothic indexing"
+    },
+    {
+      "id": "sustainability",
+      "deltaComponent": "sustainability",
+      "role": "ESG, clean-label kitchen ethics, zero-waste protocols, and HACCP compliance"
+    },
+    {
+      "id": "viewport-gradients",
+      "deltaComponent": "viewport-gradients",
+      "role": "Dynamic background layer that smoothly morphs canvas color as user scrolls up and down"
+    },
+    {
+      "id": "footer",
+      "deltaComponent": "footer",
+      "role": "Monumental pre-footer typography with navigation columns and regional desks"
+    }
+  ]
+}
+

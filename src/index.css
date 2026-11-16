@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'delta-season';
+  src: url('/fonts/delta-season-vf.woff2') format('woff2');
+  font-display: swap;
+  font-weight: 100 900;
+  font-style: normal italic;
+}
+
+@font-face {
+  font-family: 'trade-gothic';
+  src: url('/fonts/trade-gothic-condenced.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'trade-gothic';
+  src: url('/fonts/trade-gothic-bold-condenced.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    /* Exact Delta Cafés Color Palette */
+    --color-aged-oak-950: #231b16;
+    --color-aged-oak-900: #2c251f;
+    --color-aged-oak-800: #342923;
+    --color-aged-oak-1000: #181818;
+    --color-aged-oak-deep: #120a06;
+
+    --color-creme-50: #fcf3ed;
+    --color-creme-100: #f8eae0;
+    --color-creme-200: #f2dece;
+    --color-creme-300: #edd1bd;
+    --color-creme-400: #e3c1ad;
+    --color-creme-500: #deb89f;
+
+    --color-delta-yellow: #ffd300;
+    --color-delta-amber: #f5a800;
+    --color-delta-brightRed: #e70025;
+    --color-delta-darkRed: #9e0212;
+    --color-delta-terracotta: #cd3905;
+
+    --border-chocolate: #35221a;
+  }
+
+  body {
+    background-color: #231b16;
+    color: #f8eae0;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Delta Season Editorial Headlines */
+  h1, h2, h3, .font-headline {
+    font-family: 'delta-season', 'Cormorant Garamond', Georgia, serif;
+    letter-spacing: -0.015em;
+    font-variation-settings: "SERF" 50, "wght" 400;
+  }
+
+  /* Trade Gothic Condensed Feature Headings & Kicker Badges */
+  .font-feature {
+    font-family: 'trade-gothic', 'Oswald', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .font-body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  /* Delta Cafés mixed typography italic emphasis */
+  .mix-italic {
+    font-family: 'delta-season', Georgia, serif;
+    font-style: italic;
+    font-variation-settings: "SERF" 90, "wght" 350;
+  }
+}
+
+/* Custom Scrollbar for Luxury Dark Chocolate Theme */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #181818;
+}
+::-webkit-scrollbar-thumb {
+  background: #35221a;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ffd300;
+}
+
+/* Signature Delta Cafés Infinite Marquee Animation */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Signature Ambient Breathing Lighting */
+@keyframes deltaGlow {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(1) translate(-50%, -50%);
+  }
+  50% {
+    opacity: 0.65;
+    transform: scale(1.15) translate(-50%, -50%);
+  }
+}
+
+.delta-ambient-glow {
+  animation: deltaGlow 7s ease-in-out infinite;
+}
+
+/* Delta Card Elevation & Border Transition */
+.card-delta {
+  background-color: #181818;
+  border: 1px solid #35221a;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-delta:hover {
+  border-color: rgba(255, 211, 0, 0.6);
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.9), 0 0 30px -5px rgba(255, 211, 0, 0.2);
+}
+
+/* Delta Yellow / Amber Button with Light Shimmer */
+.btn-delta-yellow {
+  background-color: #ffd300;
+  color: #120a06;
+  font-family: 'trade-gothic', 'Oswald', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-delta-yellow:hover {
+  background-color: #ffe033;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px -4px rgba(255, 211, 0, 0.5);
+}
+
+.btn-delta-yellow::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transition: 0.5s;
+}
+
+.btn-delta-yellow:hover::after {
+  left: 100%;
+}
+
+/* Delta Red Tag Flag */
+.tag-flag-red {
+  background-color: #e70025;
+  color: #fcf3ed;
+  font-family: 'trade-gothic', 'Oswald', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+}
