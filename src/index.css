@@ -1,10 +1,12 @@
 @import "tailwindcss";
 
+/* Madie Typography from ui/assets */
 @font-face {
   font-family: 'cottorway';
   src: url('/ui-assets/asset-003.otf') format('opentype');
   font-weight: 400;
   font-display: swap;
+  font-style: normal;
 }
 
 @font-face {
@@ -12,6 +14,7 @@
   src: url('/ui-assets/asset-004.otf') format('opentype');
   font-weight: 700;
   font-display: swap;
+  font-style: normal;
 }
 
 @font-face {
@@ -19,149 +22,226 @@
   src: url('/ui-assets/asset-005.otf') format('opentype');
   font-weight: 700;
   font-display: swap;
-}
-
-@font-face {
-  font-family: 'delta-season';
-  src: url('/fonts/delta-season-vf.woff2') format('woff2');
-  font-display: swap;
-  font-weight: 100 900;
-  font-style: normal italic;
-}
-
-@font-face {
-  font-family: 'trade-gothic';
-  src: url('/fonts/trade-gothic-condenced.woff2') format('woff2');
-  font-weight: 500;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'trade-gothic';
-  src: url('/fonts/trade-gothic-bold-condenced.woff2') format('woff2');
-  font-weight: 700;
-  font-display: swap;
+  font-style: normal;
 }
 
 @layer base {
   :root {
-    --bg-dark: #231B16;
-    --bg-surface: #181818;
-    --bg-deep: #120A06;
-    --text-strong: #FCF3ED;
-    --text-primary: #F8EAE0;
-    --text-secondary: #EDD1BD;
-    --text-muted: #E3C1AD;
-    --accent-yellow: #FFD300;
-    --accent-amber: #F5A800;
-    --accent-red: #E70025;
-    --border-chocolate: #35221A;
+    --color-cream: #f6efe6;
+    --color-cream-dk: #ecdfd0;
+    --color-burgundy: #63001e;
+    --color-burgundy-dk: #3d0012;
+    --color-burgundy-lt: #8b1c3c;
+    --color-rose: #ff99d3;
+    --color-rose-lt: #ffc5e6;
+    --color-ink: #2a0d10;
+    --font-display: 'dazzle', 'Dazzle Unicase Bold', Georgia, serif;
+    --font-body: 'cottorway', 'CottorwayPro', Georgia, serif;
+    --font-sans: 'Inter', system-ui, sans-serif;
   }
 
   html {
     scroll-behavior: smooth;
+    background-color: var(--color-cream);
   }
 
   body {
-    background-color: #231B16;
-    color: #F8EAE0;
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-body);
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
-
-  h1, h2, h3, .font-headline {
-    font-family: 'delta-season', 'cottorway', Georgia, serif;
-    letter-spacing: -0.015em;
-  }
-
-  .font-display-dazzle {
-    font-family: 'dazzle', 'delta-season', serif;
-  }
-
-  .font-feature {
-    font-family: 'trade-gothic', 'Oswald', sans-serif;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-  }
-
-  .font-body {
-    font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
-  }
-
-  .mix-italic {
-    font-family: 'delta-season', Georgia, serif;
-    font-style: italic;
-    font-variation-settings: "SERF" 90, "wght" 350;
-  }
 }
 
-/* Paper texture subtle background overlay */
-.bg-paper-texture {
+/* Authentic UI Classes from ui/styles.css */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.mono {
+  font-family: ui-monospace, monospace;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.text-stroke {
+  -webkit-text-stroke: 1.5px currentColor;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-stroke-burgundy {
+  -webkit-text-stroke: 1px #63001e;
+  -webkit-text-fill-color: transparent;
+}
+
+.display-fill {
+  -webkit-text-stroke: 0px;
+  -webkit-text-fill-color: currentColor;
+}
+
+.display-italic {
+  font-family: var(--font-body);
+  -webkit-text-stroke: 0px;
+  -webkit-text-fill-color: currentColor;
+  font-style: italic;
+}
+
+.eyebrow-dash::before {
+  content: "";
+  vertical-align: middle;
+  opacity: 0.5;
+  background: currentColor;
+  width: 28px;
+  height: 1px;
+  margin-right: 0.875rem;
+  display: inline-block;
+}
+
+.eyebrow-dash::after {
+  content: "";
+  vertical-align: middle;
+  opacity: 0.5;
+  background: currentColor;
+  width: 28px;
+  height: 1px;
+  margin-left: 0.875rem;
+  display: inline-block;
+}
+
+/* Paper Grain & Texture Overlays */
+.grain {
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  opacity: 0.35;
+  position: absolute;
+  inset: 0;
   background-image: url('/ui-assets/asset-001.jpg');
   background-repeat: repeat;
-  background-size: 400px;
+  background-size: 350px auto;
 }
 
-/* Custom Scrollbar */
+.bg-pattern {
+  background-image: url('/ui-assets/asset-002.png');
+  background-repeat: repeat;
+  background-size: 150px auto;
+}
+
+/* Napkin shadow & card styling */
+.napkin {
+  box-shadow: rgba(99, 0, 30, 0.06) 0px 0px 0px 1px inset,
+              rgba(255, 255, 255, 0.6) 0px 1px inset,
+              rgba(99, 0, 30, 0.07) 0px -10px 14px -10px inset;
+}
+
+.card-lift {
+  transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.3, 1), box-shadow 0.55s ease;
+}
+
+.card-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px -15px rgba(99, 0, 30, 0.15);
+}
+
+/* Wave Divider Component */
+.wave-divider {
+  width: 100%;
+  line-height: 0;
+  display: block;
+}
+
+.wave-divider svg {
+  width: 100%;
+  height: clamp(36px, 5vw, 80px);
+  display: block;
+}
+
+/* Button UI styling from ui/ */
+.btn-rose {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background-color: #ff99d3;
+  color: #3d0012;
+  padding: 0.85rem 1.75rem;
+  border-radius: 9999px;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: all 0.3s cubic-bezier(0.2, 0.7, 0.3, 1);
+  box-shadow: 0 4px 14px rgba(255, 153, 211, 0.35);
+  cursor: pointer;
+}
+
+.btn-rose:hover {
+  background-color: #f6efe6;
+  color: #63001e;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(255, 153, 211, 0.5);
+}
+
+.btn-burgundy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background-color: #63001e;
+  color: #f6efe6;
+  padding: 0.85rem 1.75rem;
+  border-radius: 9999px;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: all 0.3s cubic-bezier(0.2, 0.7, 0.3, 1);
+  box-shadow: 0 4px 14px rgba(99, 0, 30, 0.3);
+  cursor: pointer;
+}
+
+.btn-burgundy:hover {
+  background-color: #3d0012;
+  color: #ffc5e6;
+  transform: translateY(-2px);
+}
+
+/* Rotating badge animation */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 22s linear infinite;
+}
+
+/* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #181818;
+  background: #f6efe6;
 }
 ::-webkit-scrollbar-thumb {
-  background: #35221A;
-  border-radius: 3px;
+  background: #63001e;
+  border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #FFD300;
-}
-
-/* Delta Yellow Button with Shimmer */
-.btn-delta-yellow {
-  background-color: #FFD300;
-  color: #120A06;
-  font-family: 'trade-gothic', 'Oswald', sans-serif;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  font-weight: 700;
-  position: relative;
-  overflow: hidden;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.btn-delta-yellow:hover {
-  background-color: #FFE033;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px -4px rgba(255, 211, 0, 0.45);
-}
-
-.btn-delta-yellow::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
-  transition: 0.5s;
-}
-
-.btn-delta-yellow:hover::after {
-  left: 100%;
-}
-
-/* Clean Card Surface */
-.card-clean {
-  background-color: #181818;
-  border: 1px solid #35221A;
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.card-clean:hover {
-  border-color: rgba(255, 211, 0, 0.5);
-  transform: translateY(-3px);
-  box-shadow: 0 16px 32px -10px rgba(0, 0, 0, 0.7), 0 0 20px -5px rgba(255, 211, 0, 0.15);
+  background: #ff99d3;
 }

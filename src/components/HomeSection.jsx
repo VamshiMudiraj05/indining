@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, ArrowDown } from 'lucide-react';
+import { ArrowRight, Utensils } from 'lucide-react';
 import Logo from './Logo';
 
 export default function HomeSection() {
@@ -12,64 +12,113 @@ export default function HomeSection() {
   };
 
   return (
-    <section
-      id="home"
-      className="relative min-h-[92vh] flex items-center justify-center pt-28 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#231B16]"
-    >
-      {/* Background Photography & Warm Overlay */}
-      <div className="absolute inset-0 z-0">
-        <img
-          src="/ui-assets/asset-025.jpg"
-          alt="InDining & Co. Food Services"
-          className="w-full h-full object-cover object-center filter brightness-[0.38] contrast-105"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#231B16] via-[#231B16]/80 to-[#231B16]/60" />
-      </div>
-
-      {/* Ambient Lighting */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[450px] bg-[#FFD300]/10 rounded-full blur-[160px] pointer-events-none" />
-
-      <div className="relative z-10 max-w-4xl mx-auto text-center space-y-8">
-        {/* Brand Logo & Name */}
-        <div className="flex justify-center">
-          <Logo size="lg" link={false} />
+    <section id="home" className="relative bg-[#f6efe6] p-2 lg:p-5 pt-20 lg:pt-24">
+      {/* Outer rounded card with background image, dark overlay & grain */}
+      <div className="relative overflow-hidden bg-[#3d0012] rounded-2xl lg:rounded-[28px] min-h-[90vh] flex flex-col justify-between pt-20 pb-12 lg:pt-28 lg:pb-16 px-6 sm:px-10 lg:px-14 text-[#f6efe6]">
+        
+        {/* Background Photography from ui/assets */}
+        <div className="absolute inset-0 z-0">
+          <img
+            src="/ui-assets/asset-028.jpg"
+            alt="InDining & Co. Hospitality"
+            className="w-full h-full object-cover object-center filter brightness-[0.38] contrast-105"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#3d0012] via-[#3d0012]/75 to-[#3d0012]/40" />
+          <div className="grain pointer-events-none" />
         </div>
 
-        {/* Tagline */}
-        <p className="text-xs sm:text-sm uppercase tracking-[0.2em] font-feature text-[#FFD300] font-bold">
-          Where Memories Begin.
-        </p>
+        {/* Ambient Warm Glow */}
+        <div className="absolute top-1/3 left-1/4 w-[500px] h-[500px] bg-[#ff99d3]/10 rounded-full blur-[140px] pointer-events-none" />
 
-        {/* Main Headline */}
-        <h1 className="text-4xl sm:text-6xl md:text-7xl font-headline text-[#FCF3ED] leading-[1.08] tracking-tight">
-          Thoughtfully Managed Dining Spaces & Quality Food Services.
-        </h1>
+        {/* Content Container */}
+        <div className="relative z-10 max-w-4xl space-y-6 sm:space-y-8 my-auto">
+          
+          {/* Trust Rating Badge inspired by ui/index.html */}
+          <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-[#ffc5e6]/25 bg-[#2a0d10]/60 backdrop-blur-sm">
+            <span className="flex gap-1 text-[#FFD300]" aria-hidden="true">
+              {[...Array(5)].map((_, i) => (
+                <svg key={i} width="13" height="13" viewBox="0 0 20 20" fill="currentColor">
+                  <path d="M10 1.3 L12.6 7.5 L19.3 8.1 L14.2 12.6 L15.7 19.2 L10 15.7 L4.3 19.2 L5.8 12.6 L0.7 8.1 L7.4 7.5 Z" />
+                </svg>
+              ))}
+            </span>
+            <span className="eyebrow text-[#f6efe6]/90 text-[10px] tracking-widest">
+              Institutional Dining Excellence · Hyderabad
+            </span>
+          </div>
 
-        {/* Brief Introduction & Overview of Purpose */}
-        <p className="text-base sm:text-xl text-[#EDD1BD]/90 font-light leading-relaxed max-w-2xl mx-auto">
-          InDining & Co. provides turnkey cafeteria and institutional food management for corporate offices, IT parks, and universities. We transform dining halls into clean, welcoming community spaces that nourish daily productivity.
-        </p>
+          {/* Monumental Headline using Dazzle font with stroke & fill */}
+          <h1 className="font-display text-[#f6efe6] text-stroke uppercase tracking-normal leading-[1.08] text-4xl sm:text-6xl md:text-7xl">
+            Where Memories Begin.<br />
+            <strong className="display-fill text-[#f6efe6]">Managed Dining Excellence.</strong>
+          </h1>
 
-        {/* Call-to-Action Buttons */}
-        <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a
-            href="#contact"
-            onClick={(e) => handleScrollTo(e, 'contact')}
-            className="btn-delta-yellow w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full text-xs shadow-lg cursor-pointer"
-          >
-            <span>Contact Us</span>
-            <ArrowRight className="w-4 h-4 stroke-[2.5]" />
-          </a>
+          {/* Tagline & Brief Intro */}
+          <p className="font-body text-[#f6efe6]/90 text-lg sm:text-2xl leading-relaxed max-w-2xl font-normal">
+            InDining & Co. provides turnkey cafeteria management and institutional food operations for corporate tech parks, universities, and commercial complexes.
+          </p>
 
-          <a
-            href="#about"
-            onClick={(e) => handleScrollTo(e, 'about')}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-[#35221A] hover:border-[#FFD300] bg-[#181818]/80 text-[#FCF3ED] px-7 py-3.5 rounded-full text-xs font-feature font-bold uppercase tracking-wider transition-all cursor-pointer"
-          >
-            <span>Learn What We Do</span>
-            <ArrowDown className="w-3.5 h-3.5 text-[#FFD300]" />
-          </a>
+          {/* Clear Purpose Overview */}
+          <p className="font-body text-[#ffc5e6]/80 text-sm sm:text-base leading-relaxed max-w-xl">
+            We transform corporate cafeterias into hygienic, vibrant culinary spaces that nourish employee well-being and fuel everyday productivity.
+          </p>
+
+          {/* CTA Buttons in ui/ style */}
+          <div className="pt-2 flex flex-wrap items-center gap-5 sm:gap-8">
+            <a
+              href="#contact"
+              onClick={(e) => handleScrollTo(e, 'contact')}
+              className="btn-rose"
+            >
+              <span>Connect With Us</span>
+              <span className="text-base">→</span>
+            </a>
+
+            <a
+              href="#about"
+              onClick={(e) => handleScrollTo(e, 'about')}
+              className="eyebrow text-[#f6efe6]/80 hover:text-[#f6efe6] transition-colors border-b border-[#f6efe6]/30 hover:border-[#f6efe6] pb-1 cursor-pointer"
+            >
+              Learn What We Do
+            </a>
+          </div>
+
         </div>
+
+        {/* Rotating Circular Badge at bottom right inspired by ui/index.html */}
+        <a
+          href="#about"
+          onClick={(e) => handleScrollTo(e, 'about')}
+          aria-label="Scroll to discover more"
+          className="absolute bottom-6 right-6 sm:bottom-10 sm:right-10 w-28 h-28 sm:w-36 sm:h-36 z-20 group transition-transform duration-700 hover:scale-105 hidden sm:block"
+        >
+          {/* Rotating Text Path */}
+          <svg viewBox="0 0 200 200" className="absolute inset-0 w-full h-full animate-spin-slow">
+            <defs>
+              <path
+                id="hero-circ"
+                d="M 100,100 m -72,0 a 72,72 0 1,1 144,0 a 72,72 0 1,1 -144,0"
+              />
+            </defs>
+            <text
+              fontFamily="Inter, sans-serif"
+              fontWeight="600"
+              fontSize="10.5"
+              letterSpacing="3.5"
+              className="fill-[#f6efe6]/75 uppercase group-hover:fill-white transition-colors"
+            >
+              <textPath href="#hero-circ" startOffset="0">
+                INDINING · WHERE MEMORIES BEGIN · SINCE 2024 · 
+              </textPath>
+            </text>
+          </svg>
+
+          {/* Center Emblem */}
+          <div className="absolute inset-0 grid place-items-center text-[#ff99d3] group-hover:scale-110 transition-transform duration-300">
+            <Utensils className="w-6 h-6 stroke-[1.8]" />
+          </div>
+        </a>
+
       </div>
     </section>
   );

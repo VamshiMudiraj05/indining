@@ -6,17 +6,15 @@ import AboutAgendaSection from './components/AboutAgendaSection';
 import VisionMissionSection from './components/VisionMissionSection';
 import TeamSection from './components/TeamSection';
 import ContactSection from './components/ContactSection';
+import WaveDivider from './components/WaveDivider';
 
 export default function App() {
   return (
-    <div className="flex flex-col min-h-screen bg-[#231B16] text-[#F8EAE0] font-body selection:bg-[#FFD300] selection:text-[#120A06] relative">
-      {/* Subtle paper texture background */}
-      <div className="fixed inset-0 pointer-events-none opacity-[0.035] bg-paper-texture z-0" />
-
+    <div className="flex flex-col min-h-screen bg-[#f6efe6] text-[#2a0d10] font-body selection:bg-[#ff99d3] selection:text-[#3d0012] relative overflow-x-hidden">
       {/* Navigation */}
       <Navbar />
 
-      {/* Main Content: The 5 Essential Sections */}
+      {/* Main Content: The 5 Essential Sections Styled with ui/ Aesthetic */}
       <main className="flex-grow relative z-10">
         {/* 1. Home */}
         <HomeSection />
@@ -24,11 +22,20 @@ export default function App() {
         {/* 2. About Us / Agenda */}
         <AboutAgendaSection />
 
+        {/* Wave Divider 1: Cream to Burgundy */}
+        <WaveDivider topBg="bg-[#f6efe6]" fillColor="#63001e" />
+
         {/* 3. Vision & Mission */}
         <VisionMissionSection />
 
+        {/* Wave Divider 2: Burgundy to Cream */}
+        <WaveDivider topBg="bg-[#3d0012]" fillColor="#f6efe6" />
+
         {/* 4. Our Team */}
         <TeamSection />
+
+        {/* Wave Divider 3: Cream to Burgundy */}
+        <WaveDivider topBg="bg-[#f6efe6]" fillColor="#63001e" />
 
         {/* 5. Contact Us */}
         <ContactSection />

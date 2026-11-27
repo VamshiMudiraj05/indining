@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, ArrowUpRight, Phone } from 'lucide-react';
+import { Menu, X, ArrowUpRight } from 'lucide-react';
 import Logo from './Logo';
 
 export default function Navbar() {
@@ -53,8 +53,8 @@ export default function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? 'bg-[#181818]/95 backdrop-blur-md border-b border-[#35221A] py-3 shadow-[0_4px_24px_rgba(0,0,0,0.6)]'
-          : 'bg-[#231B16]/85 backdrop-blur-sm border-b border-[#35221A]/50 py-4'
+          ? 'bg-[#3d0012]/95 backdrop-blur-md border-b border-[#ffc5e6]/15 py-3 shadow-[0_8px_30px_rgba(42,13,16,0.6)]'
+          : 'bg-transparent py-4 lg:py-6'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -66,8 +66,11 @@ export default function Navbar() {
             </a>
           </div>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-1 lg:space-x-2" aria-label="Main Navigation">
+          {/* Desktop Navigation Pill */}
+          <nav
+            className="hidden md:flex items-center rounded-full border px-2 py-1.5 border-[#ffc5e6]/20 bg-[#3d0012]/80 backdrop-blur-md shadow-sm"
+            aria-label="Main Navigation"
+          >
             {navLinks.map((link) => {
               const isActive = activeSection === link.id;
               return (
@@ -75,29 +78,24 @@ export default function Navbar() {
                   key={link.name}
                   href={link.href}
                   onClick={(e) => handleLinkClick(e, link.href)}
-                  className={`px-3.5 py-2 text-xs font-bold tracking-wider uppercase font-feature transition-all duration-200 relative ${
+                  className={`px-4 py-1.5 rounded-full eyebrow transition-colors text-[11px] ${
                     isActive
-                      ? 'text-[#FFD300]'
-                      : 'text-[#EDD1BD] hover:text-[#FCF3ED]'
+                      ? 'bg-[#f6efe6] text-[#3d0012]'
+                      : 'text-[#f6efe6]/80 hover:text-[#f6efe6]'
                   }`}
                 >
-                  <span>{link.name}</span>
-                  <span
-                    className={`absolute bottom-0 left-3.5 right-3.5 h-[2px] bg-[#FFD300] transition-all duration-300 rounded-full ${
-                      isActive ? 'opacity-100 scale-x-100' : 'opacity-0 scale-x-0'
-                    }`}
-                  />
+                  {link.name}
                 </a>
               );
             })}
           </nav>
 
-          {/* Contact Button */}
-          <div className="hidden md:flex items-center space-x-3">
+          {/* Contact Action */}
+          <div className="hidden md:flex items-center">
             <a
               href="#contact"
               onClick={(e) => handleLinkClick(e, '#contact')}
-              className="btn-delta-yellow inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs shadow-md"
+              className="btn-rose text-xs"
             >
               <span>Contact Us</span>
               <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.5]" />
@@ -108,10 +106,10 @@ export default function Navbar() {
           <div className="flex md:hidden items-center">
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg text-[#EDD1BD] hover:text-[#FCF3ED] hover:bg-[#35221A]/60 transition-colors focus:outline-none"
+              className="p-2.5 rounded-full bg-[#3d0012]/80 border border-[#ffc5e6]/30 text-[#f6efe6] hover:bg-[#63001e] transition-colors focus:outline-none"
               aria-label="Toggle navigation menu"
             >
-              {mobileMenuOpen ? <X className="w-6 h-6 text-[#FFD300]" /> : <Menu className="w-6 h-6" />}
+              {mobileMenuOpen ? <X className="w-5 h-5 text-[#ff99d3]" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
@@ -119,8 +117,8 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-[#181818]/98 backdrop-blur-xl border-b border-[#35221A] px-5 pt-4 pb-6 shadow-2xl">
-          <div className="flex flex-col space-y-1.5">
+        <div className="md:hidden bg-[#3d0012]/98 backdrop-blur-xl border-b border-[#ffc5e6]/20 px-6 pt-5 pb-8 shadow-2xl">
+          <div className="flex flex-col space-y-2">
             {navLinks.map((link) => {
               const isActive = activeSection === link.id;
               return (
@@ -128,10 +126,10 @@ export default function Navbar() {
                   key={link.name}
                   href={link.href}
                   onClick={(e) => handleLinkClick(e, link.href)}
-                  className={`px-4 py-3 rounded-xl text-sm font-bold uppercase tracking-wider font-feature transition-all ${
+                  className={`px-4 py-3 rounded-xl eyebrow transition-all ${
                     isActive
-                      ? 'bg-[#231B16] text-[#FFD300] border-l-4 border-[#FFD300]'
-                      : 'text-[#EDD1BD] hover:bg-[#35221A]/50 hover:text-[#FCF3ED]'
+                      ? 'bg-[#f6efe6] text-[#3d0012]'
+                      : 'text-[#f6efe6]/85 hover:bg-[#63001e]/60 hover:text-[#f6efe6]'
                   }`}
                 >
                   {link.name}
@@ -139,11 +137,11 @@ export default function Navbar() {
               );
             })}
 
-            <div className="pt-3 border-t border-[#35221A] mt-2">
+            <div className="pt-4 border-t border-[#ffc5e6]/15 mt-2">
               <a
                 href="#contact"
                 onClick={(e) => handleLinkClick(e, '#contact')}
-                className="w-full btn-delta-yellow flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs"
+                className="w-full btn-rose justify-center"
               >
                 <span>Contact Us</span>
                 <ArrowUpRight className="w-4 h-4" />

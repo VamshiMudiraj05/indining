@@ -19,32 +19,32 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-[#120A06] border-t border-[#35221A] text-[#EDD1BD] py-14 px-4 sm:px-6 lg:px-8 relative z-10">
-      <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-12 border-b border-[#35221A]/70 items-start">
+    <footer className="bg-[#2a0d10] text-[#f6efe6] py-16 px-6 lg:px-12 border-t border-[#ffc5e6]/10 relative z-10">
+      <div className="max-w-7xl mx-auto space-y-12">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[#ffc5e6]/15 items-start">
           
           {/* Brand & Purpose (Col 1-5) */}
           <div className="md:col-span-5 space-y-4">
             <Logo size="md" link={false} />
-            <p className="text-xs uppercase tracking-widest text-[#FFD300] font-feature font-bold">
+            <p className="eyebrow text-[#ff99d3] text-xs font-semibold">
               Where Memories Begin.
             </p>
-            <p className="text-sm text-[#EDD1BD]/80 leading-relaxed max-w-sm font-light">
+            <p className="font-body text-sm sm:text-base text-[#f6efe6]/80 leading-relaxed max-w-sm">
               InDining & Co. provides managed dining and cafeteria solutions for corporate offices, IT business parks, and universities across India.
             </p>
           </div>
 
           {/* Quick Links (Col 6-8) */}
           <div className="md:col-span-3 space-y-3">
-            <h4 className="text-xs uppercase tracking-widest font-bold text-[#FFD300] font-feature">
-              Quick Links
+            <h4 className="eyebrow text-[#ffc5e6] text-xs">
+              Quick Navigation
             </h4>
-            <ul className="space-y-2 text-sm font-light">
+            <ul className="space-y-2 text-sm font-sans font-light text-[#f6efe6]/80">
               {navLinks.map((link) => (
                 <li key={link.name}>
                   <a
                     href={link.href}
-                    className="hover:text-[#FCF3ED] hover:translate-x-1 transition-all inline-block"
+                    className="hover:text-[#ff99d3] hover:translate-x-1 transition-all inline-block"
                   >
                     {link.name}
                   </a>
@@ -55,24 +55,24 @@ export default function Footer() {
 
           {/* Contact Summary (Col 9-12) */}
           <div className="md:col-span-4 space-y-3">
-            <h4 className="text-xs uppercase tracking-widest font-bold text-[#FFD300] font-feature">
+            <h4 className="eyebrow text-[#ffc5e6] text-xs">
               Contact Details
             </h4>
-            <div className="space-y-2.5 text-xs text-[#EDD1BD]/85">
+            <div className="space-y-3 text-xs sm:text-sm font-sans text-[#f6efe6]/85">
               <div className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-[#FFD300] shrink-0" />
-                <a href="mailto:vmudiraj230@gmail.com" className="hover:text-[#FFD300] transition-colors">
-                  vmudiraj230@gmail.com / partnerships@indining.co
+                <Mail className="w-4 h-4 text-[#ff99d3] shrink-0" />
+                <a href="mailto:vmudiraj230@gmail.com" className="hover:text-[#ff99d3] transition-colors">
+                  vmudiraj230@gmail.com
                 </a>
               </div>
               <div className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-[#FFD300] shrink-0" />
-                <a href="tel:+918247593561" className="hover:text-[#FFD300] transition-colors">
+                <Phone className="w-4 h-4 text-[#ff99d3] shrink-0" />
+                <a href="tel:+918247593561" className="hover:text-[#ff99d3] transition-colors">
                   +91-8247593561
                 </a>
               </div>
               <div className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-[#FFD300] shrink-0 mt-0.5" />
+                <MapPin className="w-4 h-4 text-[#ff99d3] shrink-0 mt-0.5" />
                 <span>Financial District, Gachibowli, Hyderabad, Telangana, India</span>
               </div>
             </div>
@@ -80,14 +80,14 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-[#E3C1AD]/70 gap-3">
+        <div className="flex flex-col sm:flex-row items-center justify-between text-xs font-sans text-[#f6efe6]/60 gap-4">
           <p>
             &copy; {currentYear} InDining & Co. All rights reserved. Where Memories Begin.
           </p>
 
           <button
             onClick={handleScrollToTop}
-            className="flex items-center gap-1.5 hover:text-[#FFD300] transition-colors cursor-pointer"
+            className="flex items-center gap-2 eyebrow text-[#ffc5e6] hover:text-[#f6efe6] transition-colors cursor-pointer"
           >
             <span>Back to top</span>
             <ArrowUp className="w-3.5 h-3.5" />
