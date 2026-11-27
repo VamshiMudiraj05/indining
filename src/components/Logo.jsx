@@ -1,5 +1,4 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 
 /**
  * InDining & Co. Brand Logo Component
@@ -27,9 +26,9 @@ export default function Logo({ size = 'md', className = '', link = true }) {
 
   if (link) {
     return (
-      <Link to="/" aria-label="InDining & Co. Home" className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A800] rounded-lg">
+      <a href="#home" aria-label="InDining & Co. Home" className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD300] rounded-lg">
         {imageElement}
-      </Link>
+      </a>
     );
   }
 
